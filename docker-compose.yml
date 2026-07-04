@@ -1,0 +1,22 @@
+services:
+  monitor:
+    build: .
+    restart: unless-stopped
+    env_file:
+      - .env
+    command: ["python", "main.py", "--mode", "csv", "--schedule"]
+    volumes:
+      - ./storage:/app/storage
+      - ./output:/app/output
+      - ./logs:/app/logs
+      - ./credentials.json:/app/credentials.json:ro
+
+  one-shot:
+    build: .
+    profiles: ["tools"]
+    env_file:
+      - .env
+    command: ["python", "main.py", "--mode", "csv", "--limit", "3"]
+    volumes:
+      - ./storage:/app/storage
+      - ./output:/app/output

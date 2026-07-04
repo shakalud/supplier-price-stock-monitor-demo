@@ -1,0 +1,19 @@
+monitor:
+  provider: sample
+  delay_seconds: 0.2
+  timeout_seconds: 20
+  retries: 2
+  user_agent: "PriceStockMonitorDemo/1.0"
+
+csv:
+  input_file: sample_data/sample_urls.csv
+  output_file: output/results.csv
+
+google_sheets:
+  credentials_file: credentials.json
+  spreadsheet_id: ""
+  worksheet: Products
+
+scheduler:
+  daily_at: "06:00"
+  timezone: UTC
